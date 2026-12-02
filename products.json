@@ -1,0 +1,410 @@
+[
+  {
+    "id": 1,
+    "name": "Basmati Rice 1kg",
+    "category": "Grocery",
+    "brand": "Fresh",
+    "price": 120,
+    "image": "assets/products/basmati-rice-1kg.webp"
+  },
+  {
+    "id": 2,
+    "name": "Soybean Oil 1L",
+    "category": "Grocery",
+    "brand": "Fresh",
+    "price": 175,
+    "image": "assets/products/soybean-oil-1l.webp"
+  },
+  {
+    "id": 3,
+    "name": "Atta 1kg",
+    "category": "Grocery",
+    "brand": "Aashirvaad",
+    "price": 75,
+    "image": "assets/products/atta-1kg.webp"
+  },
+  {
+    "id": 4,
+    "name": "Sugar 1kg",
+    "category": "Grocery",
+    "brand": "Meghna",
+    "price": 130,
+    "image": "assets/products/sugar-1kg.webp"
+  },
+  {
+    "id": 5,
+    "name": "Masoor Dal 1kg",
+    "category": "Grocery",
+    "brand": "Local",
+    "price": 145,
+    "image": "assets/products/masoor-dal-1kg.webp"
+  },
+  {
+    "id": 6,
+    "name": "Chilli Powder 200g",
+    "category": "Grocery",
+    "brand": "Pran",
+    "price": 95,
+    "image": "assets/products/chilli-powder-200g.webp"
+  },
+  {
+    "id": 7,
+    "name": "Yellow Label Tea",
+    "category": "Beverages",
+    "brand": "Lipton",
+    "price": 220,
+    "image": "assets/products/yellow-label-tea.webp"
+  },
+  {
+    "id": 8,
+    "name": "Instant Coffee",
+    "category": "Beverages",
+    "brand": "Nescafe",
+    "price": 450,
+    "image": "assets/products/instant-coffee.webp"
+  },
+  {
+    "id": 9,
+    "name": "Dove Shampoo",
+    "category": "Personal Care",
+    "brand": "Dove",
+    "price": 390,
+    "image": "assets/products/dove-shampoo.webp"
+  },
+  {
+    "id": 10,
+    "name": "Sunsilk Shampoo",
+    "category": "Personal Care",
+    "brand": "Sunsilk",
+    "price": 280,
+    "image": "assets/products/sunsilk-shampoo.webp"
+  },
+  {
+    "id": 11,
+    "name": "Pantene Shampoo",
+    "category": "Personal Care",
+    "brand": "Pantene",
+    "price": 350,
+    "image": "assets/products/pantene-shampoo.webp"
+  },
+  {
+    "id": 12,
+    "name": "Clear Shampoo",
+    "category": "Personal Care",
+    "brand": "Clear",
+    "price": 320,
+    "image": "assets/products/clear-shampoo.webp"
+  },
+  {
+    "id": 13,
+    "name": "Head & Shoulders Shampoo",
+    "category": "Personal Care",
+    "brand": "Head & Shoulders",
+    "price": 380,
+    "image": "assets/products/head-shoulders-shampoo.webp"
+  },
+  {
+    "id": 14,
+    "name": "Lux Soap",
+    "category": "Personal Care",
+    "brand": "Lux",
+    "price": 55,
+    "image": "assets/products/lux-soap.webp"
+  },
+  {
+    "id": 15,
+    "name": "Lifebuoy Soap",
+    "category": "Personal Care",
+    "brand": "Lifebuoy",
+    "price": 50,
+    "image": "assets/products/lifebuoy-soap.webp"
+  },
+  {
+    "id": 16,
+    "name": "Dettol Soap",
+    "category": "Personal Care",
+    "brand": "Dettol",
+    "price": 65,
+    "image": "assets/products/dettol-soap.webp"
+  },
+  {
+    "id": 17,
+    "name": "Nivea Creme",
+    "category": "Beauty",
+    "brand": "Nivea",
+    "price": 250,
+    "image": "assets/products/nivea-creme.webp"
+  },
+  {
+    "id": 18,
+    "name": "Colgate Toothpaste",
+    "category": "Personal Care",
+    "brand": "Colgate",
+    "price": 110,
+    "image": "assets/products/colgate-toothpaste.webp"
+  },
+  {
+    "id": 19,
+    "name": "Closeup Toothpaste",
+    "category": "Personal Care",
+    "brand": "Closeup",
+    "price": 100,
+    "image": "assets/products/closeup-toothpaste.webp"
+  },
+  {
+    "id": 20,
+    "name": "Signal Toothpaste",
+    "category": "Personal Care",
+    "brand": "Signal",
+    "price": 105,
+    "image": "assets/products/signal-toothpaste.webp"
+  },
+  {
+    "id": 21,
+    "name": "Sensodyne Toothpaste",
+    "category": "Personal Care",
+    "brand": "Sensodyne",
+    "price": 320,
+    "image": "assets/products/sensodyne-toothpaste.webp"
+  },
+  {
+    "id": 22,
+    "name": "Colgate Toothbrush Pack",
+    "category": "Personal Care",
+    "brand": "Colgate",
+    "price": 160,
+    "image": "assets/products/colgate-toothbrush-pack.webp"
+  },
+  {
+    "id": 23,
+    "name": "Gillette Shaving Foam",
+    "category": "Personal Care",
+    "brand": "Gillette",
+    "price": 420,
+    "image": "assets/products/gillette-shaving-foam.webp"
+  },
+  {
+    "id": 24,
+    "name": "Veet Hair Removal Cream",
+    "category": "Beauty",
+    "brand": "Veet",
+    "price": 350,
+    "image": "assets/products/veet-hair-removal-cream.webp"
+  },
+  {
+    "id": 25,
+    "name": "Fair & Lovely Cream",
+    "category": "Beauty",
+    "brand": "Glow & Lovely",
+    "price": 180,
+    "image": "assets/products/fair-lovely-cream.webp"
+  },
+  {
+    "id": 26,
+    "name": "Olay Face Cream",
+    "category": "Beauty",
+    "brand": "Olay",
+    "price": 650,
+    "image": "assets/products/olay-face-cream.webp"
+  },
+  {
+    "id": 27,
+    "name": "Comfort Fabric Conditioner",
+    "category": "Household",
+    "brand": "Comfort",
+    "price": 260,
+    "image": "assets/products/comfort-fabric-conditioner.webp"
+  },
+  {
+    "id": 28,
+    "name": "Ariel Washing Powder",
+    "category": "Household",
+    "brand": "Ariel",
+    "price": 220,
+    "image": "assets/products/ariel-washing-powder.webp"
+  },
+  {
+    "id": 29,
+    "name": "Rin Washing Powder",
+    "category": "Household",
+    "brand": "Rin",
+    "price": 110,
+    "image": "assets/products/rin-washing-powder.webp"
+  },
+  {
+    "id": 30,
+    "name": "Surf Excel Detergent",
+    "category": "Household",
+    "brand": "Surf Excel",
+    "price": 180,
+    "image": "assets/products/surf-excel-detergent.webp"
+  },
+  {
+    "id": 31,
+    "name": "Tide Detergent",
+    "category": "Household",
+    "brand": "Tide",
+    "price": 190,
+    "image": "assets/products/tide-detergent.webp"
+  },
+  {
+    "id": 32,
+    "name": "Wheel Detergent",
+    "category": "Household",
+    "brand": "Wheel",
+    "price": 95,
+    "image": "assets/products/wheel-detergent.webp"
+  },
+  {
+    "id": 33,
+    "name": "Pril Dishwashing Liquid",
+    "category": "Household",
+    "brand": "Pril",
+    "price": 160,
+    "image": "assets/products/pril-dishwashing-liquid.webp"
+  },
+  {
+    "id": 34,
+    "name": "Vim Dishwashing Liquid",
+    "category": "Household",
+    "brand": "Vim",
+    "price": 95,
+    "image": "assets/products/vim-dishwashing-liquid.webp"
+  },
+  {
+    "id": 35,
+    "name": "Harpic Toilet Cleaner",
+    "category": "Household",
+    "brand": "Harpic",
+    "price": 180,
+    "image": "assets/products/harpic-toilet-cleaner.webp"
+  },
+  {
+    "id": 36,
+    "name": "Dettol Disinfectant Spray",
+    "category": "Household",
+    "brand": "Dettol",
+    "price": 250,
+    "image": "assets/products/dettol-disinfectant-spray.webp"
+  },
+  {
+    "id": 37,
+    "name": "Domex Toilet Cleaner",
+    "category": "Household",
+    "brand": "Domex",
+    "price": 170,
+    "image": "assets/products/domex-toilet-cleaner.webp"
+  },
+  {
+    "id": 38,
+    "name": "Cif Cream Cleaner",
+    "category": "Household",
+    "brand": "Cif",
+    "price": 220,
+    "image": "assets/products/cif-cream-cleaner.webp"
+  },
+  {
+    "id": 39,
+    "name": "Fairy Dishwashing Liquid",
+    "category": "Household",
+    "brand": "Fairy",
+    "price": 210,
+    "image": "assets/products/fairy-dishwashing-liquid.webp"
+  },
+  {
+    "id": 40,
+    "name": "Mr Muscle Cleaner",
+    "category": "Household",
+    "brand": "Mr Muscle",
+    "price": 290,
+    "image": "assets/products/mr-muscle-cleaner.webp"
+  },
+  {
+    "id": 41,
+    "name": "Vanish Stain Remover",
+    "category": "Household",
+    "brand": "Vanish",
+    "price": 350,
+    "image": "assets/products/vanish-stain-remover.webp"
+  },
+  {
+    "id": 42,
+    "name": "Odonil Air Freshener",
+    "category": "Household",
+    "brand": "Odonil",
+    "price": 120,
+    "image": "assets/products/odonil-air-freshener.webp"
+  },
+  {
+    "id": 43,
+    "name": "Glade Air Freshener",
+    "category": "Household",
+    "brand": "Glade",
+    "price": 280,
+    "image": "assets/products/glade-air-freshener.webp"
+  },
+  {
+    "id": 44,
+    "name": "Pledge Furniture Polish",
+    "category": "Household",
+    "brand": "Pledge",
+    "price": 320,
+    "image": "assets/products/pledge-furniture-polish.webp"
+  },
+  {
+    "id": 45,
+    "name": "Lay's Chips",
+    "category": "Snacks",
+    "brand": "Lay's",
+    "price": 50,
+    "image": "assets/products/lay-s-chips.webp"
+  },
+  {
+    "id": 46,
+    "name": "Pringles Chips",
+    "category": "Snacks",
+    "brand": "Pringles",
+    "price": 180,
+    "image": "assets/products/pringles-chips.webp"
+  },
+  {
+    "id": 47,
+    "name": "Doritos Chips",
+    "category": "Snacks",
+    "brand": "Doritos",
+    "price": 120,
+    "image": "assets/products/doritos-chips.webp"
+  },
+  {
+    "id": 48,
+    "name": "Oreo Biscuits",
+    "category": "Snacks",
+    "brand": "Oreo",
+    "price": 60,
+    "image": "assets/products/oreo-biscuits.webp"
+  },
+  {
+    "id": 49,
+    "name": "Marie Biscuits",
+    "category": "Snacks",
+    "brand": "Marie",
+    "price": 40,
+    "image": "assets/products/marie-biscuits.webp"
+  },
+  {
+    "id": 50,
+    "name": "Nesquik Chocolate Drink",
+    "category": "Beverages",
+    "brand": "Nesquik",
+    "price": 450,
+    "image": "assets/products/nesquik-chocolate-drink.webp"
+  },
+  {
+    "id": 51,
+    "name": "Coca-Cola Can",
+    "category": "Beverages",
+    "brand": "Coca-Cola",
+    "price": 60,
+    "image": "assets/products/coca-cola-can.webp"
+  }
+]
