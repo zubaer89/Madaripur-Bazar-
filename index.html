@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Madaripur Super Shop | Online Shopping</title>
+<meta name="description" content="Madaripur Super Shop - Grocery, cosmetics, personal care, snacks and household products.">
+<style>
+:root{--green:#087b45;--dark:#123b2b;--orange:#ff9f1c;--bg:#f5f7f5;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--bg);color:#17231d}
+header{background:linear-gradient(110deg,#064e32,#0c8a50);color:#fff;padding:18px max(4%,calc((100% - 1200px)/2));}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:800}.logo span{color:#ffe08a}.owner{font-size:13px;opacity:.9}
+.hero{max-width:1200px;margin:22px auto 0;padding:22px 4%;border-radius:18px;background:linear-gradient(100deg,#e7f7ed,#fff4dc);color:#173c2b}
+.hero h1{margin:0 0 8px;font-size:clamp(25px,4vw,38px)}.hero p{margin:0;color:#466456}
+.wrap{max-width:1200px;margin:22px auto;padding:0 16px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+input,select{padding:12px 14px;border:1px solid #d6dfd9;border-radius:10px;background:#fff;font-size:15px}
+#search{flex:1;min-width:190px}
+.categories{display:flex;gap:8px;overflow:auto;padding:3px 0 14px}
+.cat{border:1px solid #cbd8cf;background:#fff;border-radius:30px;padding:9px 15px;white-space:nowrap;cursor:pointer}
+.cat.active{background:var(--green);color:#fff;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e6ece8;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #183b2710;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;padding:8px}
+.info{padding:10px 11px;display:flex;flex-direction:column;gap:6px;flex:1}
+.brand{font-size:11px;color:var(--green);font-weight:700;text-transform:uppercase}
+.name{font-weight:700;font-size:14px;min-height:34px}
+.price{font-weight:800;color:#152f22;font-size:17px}
+.add{margin-top:auto;border:0;background:var(--green);color:white;padding:10px;border-radius:8px;cursor:pointer;font-weight:700}
+.add:hover{background:#056237}
+.cartbar{position:sticky;bottom:0;background:#fff;border-top:1px solid #dfe8e2;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:4;box-shadow:0 -3px 15px #0000000b}
+.primary{background:#0b7d48;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer}
+.secondary{background:#eef5f0;color:#16432c;border:1px solid #cbded1;border-radius:10px;padding:10px 14px;cursor:pointer}
+footer{text-align:center;padding:25px;color:#607268;font-size:13px}
+.empty{padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card img{padding:4px}.info{padding:8px}.name{font-size:13px}.cartbar{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+ <div><div class="logo">🛒 MADARIPUR <span>SUPER SHOP</span></div><div class="owner">Owner: Md Zubaer Molla · Contact: 01571389569</div></div>
+ <div>Fresh products · Easy ordering</div>
+</div></header>
+<section class="hero"><h1>আপনার নিত্যপ্রয়োজনীয় সবকিছু এক জায়গায়</h1><p>Grocery, personal care, beauty, snacks ও household products — সহজে অর্ডার করুন।</p></section>
+<main class="wrap">
+ <div class="toolbar">
+  <input id="search" type="search" placeholder="পণ্যের নাম বা ব্র্যান্ড খুঁজুন...">
+  <select id="sort"><option value="default">Sort: Default</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select>
+ </div>
+ <nav class="categories" id="categories"></nav>
+ <div id="count" style="margin:0 0 12px;color:#617268;font-size:13px"></div>
+ <section class="grid" id="products"></section>
+</main>
+<div class="cartbar"><div><b id="cartCount">0</b> items · <b id="cartTotal">৳0</b></div><div><button class="secondary" onclick="clearCart()">Clear</button> <button class="primary" onclick="checkout()">WhatsApp Order</button></div></div>
+<footer>© <span id="year"></span> Madaripur Super Shop · Madaripur Sadar, Bangladesh</footer>
+<script>
+const WHATSAPP_NUMBER="8801571389569";
+const SHEET_URL="https://script.google.com/macros/s/AKfycbwdkS_o7EDc9dsR0f2asvOJBImNSGlvRgYC1txVXh-4Ifn1J38mRnpg9JBjQcsOP8og/exec";
+let products=[], cart={}, activeCategory="All";
+const $=id=>document.getElementById(id);
+async function init(){
+  try{const r=await fetch("products.json");products=await r.json();}
+  catch(e){$("products").innerHTML='<div class="empty">products.json লোড হয়নি। GitHub Pages-এ index.html ও products.json একই root folder-এ রাখুন।</div>';return;}
+  const cats=["All",...new Set(products.map(p=>p.category))];
+  $("categories").innerHTML=cats.map(c=>`<button class="cat ${c==="All"?"active":""}" data-cat="${c}">${c==="All"?"সব পণ্য":c}</button>`).join("");
+  $("categories").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;activeCategory=b.dataset.cat;document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x===b));render();});
+  $("search").addEventListener("input",render);$("sort").addEventListener("change",render);
+  render();updateCart();$("year").textContent=new Date().getFullYear();
+}
+function render(){
+ let q=$("search").value.trim().toLowerCase();
+ let list=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(`${p.name} ${p.brand} ${p.category}`).toLowerCase().includes(q));
+ if($("sort").value==="low")list.sort((a,b)=>a.price-b.price);
+ if($("sort").value==="high")list.sort((a,b)=>b.price-a.price);
+ $("count").textContent=`${list.length}টি পণ্য দেখানো হচ্ছে`;
+ $("products").innerHTML=list.length?list.map(p=>`<article class="card">
+  <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/480x480/ffffff/315b43?text=Product'">
+  <div class="info"><div class="brand">${p.brand} · ${p.category}</div><div class="name">${p.name}</div><div class="price">৳${p.price}</div><button class="add" onclick="addToCart(${p.id})">কার্টে যোগ করুন</button></div></article>`).join(""):'<div class="empty">কোনো পণ্য পাওয়া যায়নি।</div>';
+}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();}
+function updateCart(){let ids=Object.keys(cart);let count=ids.reduce((s,id)=>s+cart[id],0);let total=ids.reduce((s,id)=>s+cart[id]*products.find(p=>p.id==id).price,0);$("cartCount").textContent=count;$("cartTotal").textContent="৳"+total;}
+function clearCart(){cart={};updateCart();}
+async function checkout(){
+ let ids=Object.keys(cart);if(!ids.length){alert("আগে কার্টে পণ্য যোগ করুন।");return;}
+ let lines=ids.map(id=>{let p=products.find(x=>x.id==id);return `${p.name} (${p.brand}) x ${cart[id]} = ৳${p.price*cart[id]}`;});
+ let total=ids.reduce((s,id)=>s+cart[id]*products.find(p=>p.id==id).price,0);
+ let message=`Assalamu Alaikum, Madaripur Super Shop থেকে অর্ডার করতে চাই:\n\n${lines.join("\n")}\n\nTotal: ৳${total}\nName: \nAddress: \nPhone: `;
+ // Spreadsheet endpoint is best-effort; WhatsApp remains the customer order channel.
+ try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:lines.join("; "),total,shop:"Madaripur Super Shop",createdAt:new Date().toISOString()})});}catch(e){}
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,"_blank");
+}
+init();
+</script>
+</body></html>
